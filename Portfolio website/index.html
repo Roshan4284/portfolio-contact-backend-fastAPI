@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roshan Jha | Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    :root {
+      --brand-red:#c62828;
+      --brand-gold:#ffd54f;
+    }
+
+    body {
+      padding-top:80px;
+      background:#ffffff;
+      font-family:'Inter',sans-serif;
+    }
+
+    /* Navbar */
+    .navbar { background:var(--brand-red) !important; }
+
+    .brand-text {
+      font-size:34px;
+      font-weight:800;
+      letter-spacing:2px;
+      color:#fff !important;
+      text-transform:uppercase;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .logo-badge {
+      width:42px;
+      height:42px;
+      background:linear-gradient(135deg,#ffd54f,#ffffff);
+      color:#c62828;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:10px;
+      font-weight:800;
+    }
+
+    /* Hero */
+    .hero {
+      min-height:90vh;
+      display:flex;
+      align-items:center;
+      background:#f8f9fa;
+    }
+
+    .hero h1 span { color:#dc3545; }
+
+    .profile-img {
+      max-width:300px;
+      border-radius:50%;
+      border:5px solid #dc3545;
+    }
+
+    .section-title {
+      font-size:36px;
+      font-weight:700;
+      margin-bottom:30px;
+      text-align:center;
+    }
+
+    .card {
+      border:none;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background:#222;
+      color:#fff;
+      padding:20px 0;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand brand-text" href="#">
+      <span class="logo-badge">R</span>oshan
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-3">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h1>Hello, I'm <span>Roshan Jha</span></h1>
+        <h4 class="my-3">Java Full Stack Developer</h4>
+        <p>B.Tech CSE student passionate about building scalable web applications.</p>
+        <a href="#contact" class="btn btn-danger px-4">Hire Me</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="images/profile.png" class="profile-img" alt="Profile">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="py-5" id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="text-center">
+      I am a Computer Science Engineering student and aspiring Java Full Stack Developer.
+      I enjoy building real-world backend-focused projects.
+    </p>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="py-5 bg-light" id="skills">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="card p-4 text-center">Java</div></div>
+      <div class="col-md-4"><div class="card p-4 text-center">Spring Boot</div></div>
+      <div class="col-md-4"><div class="card p-4 text-center">HTML, CSS, JavaScript</div></div>
+      <div class="col-md-4"><div class="card p-4 text-center">MySQL</div></div>
+      <div class="col-md-4"><div class="card p-4 text-center">Git & GitHub</div></div>
+      <div class="col-md-4"><div class="card p-4 text-center">FastAPI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="py-5" id="projects">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card p-4">
+          <h4>YouTube Tools App</h4>
+          <p>Spring Boot based YouTube utility application.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4">
+          <h4>Student Management System</h4>
+          <p>CRUD application using Java and MySQL.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="py-5 bg-light" id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <!-- FastAPI Form -->
+        <form id="contactForm">
+          <div class="mb-3">
+            <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+          </div>
+
+          <div class="mb-3">
+            <textarea name="message" class="form-control" rows="4" placeholder="Your Message" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-danger w-100">Send Message</button>
+        </form>
+
+        <div id="statusMsg" class="text-center mt-3"></div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>© 2026 Roshan Jha | All Rights Reserved</p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- FastAPI JS -->
+<script>
+  const form = document.getElementById("contactForm");
+  const statusMsg = document.getElementById("statusMsg");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    statusMsg.innerText = "Sending...";
+    statusMsg.className = "text-primary";
+
+    const f = new FormData(form);
+    const payload = {
+      name: f.get("name"),
+      email: f.get("email"),
+      message: f.get("message")
+    };
+
+    try {
+      const res = await fetch("http://127.0.0.1:8000/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+
+      if (data.status === "success") {
+        window.location.href = "thankyou.html";
+      } else {
+        statusMsg.innerText = "Something went wrong!";
+        statusMsg.className = "text-danger";
+      }
+    } catch {
+      statusMsg.innerText = "Server not reachable";
+      statusMsg.className = "text-danger";
+    }
+  });
+</script>
+
+</body>
+</html>
