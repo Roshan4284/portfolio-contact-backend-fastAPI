@@ -5,7 +5,7 @@ import requests
 
 app = FastAPI(title="Portfolio Contact Backend")
 
-# CORS (frontend se request allow karne ke liye)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],   # local + production
@@ -13,11 +13,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 🔴 Google Apps Script Web App URL
+
 GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgLaKD4E3rYodmhbQVj_CNz70p77PA-AtOfiJCUTSZ1SnIsxSH6fxuiu77t18wT-UQ/exec"
 
 
-# Request body model
+
 class ContactForm(BaseModel):
     name: str
     email: EmailStr
@@ -37,17 +37,17 @@ def submit_contact(data: ContactForm):
                 "email": data.email,
                 "message": data.message
             },
-            timeout=5   # IMPORTANT: hang hone se bachata hai
+            timeout=5   
         )
 
-        # Apps Script ne response diya
+        
         if response.status_code == 200:
             return {
                 "status": "success",
                 "message": "Form submitted successfully"
             }
 
-        # Agar Apps Script error
+       
         return {
             "status": "error",
             "message": "Google Script error"
@@ -58,3 +58,4 @@ def submit_contact(data: ContactForm):
             "status": "error",
             "message": str(e)
         }
+
