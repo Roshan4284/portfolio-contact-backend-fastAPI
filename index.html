@@ -1,0 +1,1053 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Roshan Jha — Python Full Stack Developer moving toward AI Engineering.">
+  <title>Roshan Jha | Python Full Stack & AI</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --bg:#090d1c;
+      --panel:#101831;
+      --muted:#aab5cb;
+      --text:#f7f9ff;
+      --cyan:#55e6dc;
+      --violet:#8590ff;
+      --line:rgba(255,255,255,.11);
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Manrope,sans-serif;
+      overflow-x:hidden;
+    }
+
+    .navbar {
+      padding:17px 0;
+      background:rgba(9,13,28,.77);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid transparent;
+      transition:.2s;
+    }
+
+    .navbar.scrolled {
+      padding:11px 0;
+      border-color:var(--line);
+    }
+
+    .navbar-brand {
+      font-weight:800;
+      color:#fff!important;
+      letter-spacing:-.04em;
+    }
+
+    .mark {
+      display:inline-grid;
+      place-items:center;
+      width:34px;
+      height:34px;
+      margin-right:8px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--cyan),var(--violet));
+      color:#0a1021;
+      font:500 .76rem 'DM Mono';
+    }
+
+    .nav-link {
+      font-size:.86rem;
+      font-weight:700;
+      color:#cbd4e7!important;
+    }
+
+    .nav-link:hover { color:var(--cyan)!important; }
+
+    .navbar-toggler { border-color:var(--line); }
+
+    .navbar-toggler:focus {
+      box-shadow:0 0 0 .18rem rgba(85,230,220,.18);
+    }
+
+    .hero {
+      position:relative;
+      min-height:790px;
+      display:flex;
+      align-items:center;
+      padding:150px 0 90px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 79% 34%,rgba(133,144,255,.27),transparent 25%),
+        radial-gradient(circle at 10% 13%,rgba(85,230,220,.14),transparent 26%);
+    }
+
+    .hero:after {
+      content:'';
+      position:absolute;
+      z-index:-1;
+      width:540px;
+      height:540px;
+      right:-185px;
+      top:135px;
+      border:1px solid rgba(85,230,220,.18);
+      border-radius:50%;
+      box-shadow:0 0 0 70px rgba(133,144,255,.03),0 0 0 140px rgba(133,144,255,.025);
+    }
+
+    .eyebrow,.kicker {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--cyan);
+      font:500 .73rem 'DM Mono';
+      letter-spacing:.09em;
+      text-transform:uppercase;
+    }
+
+    .dot {
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#54eaa9;
+      box-shadow:0 0 0 5px rgba(84,234,169,.13);
+    }
+
+    h1 {
+      max-width:850px;
+      margin:22px 0;
+      font-size:clamp(3.15rem,7vw,6.15rem);
+      line-height:.96;
+      font-weight:800;
+      letter-spacing:-.08em;
+    }
+
+    .accent {
+      color:transparent;
+      background:linear-gradient(100deg,var(--cyan),#a0a8ff);
+      -webkit-background-clip:text;
+      background-clip:text;
+    }
+
+    .intro {
+      max-width:600px;
+      color:var(--muted);
+      font-size:1.05rem;
+      line-height:1.8;
+    }
+
+    .btn-cyan,.btn-ghost {
+      padding:13px 20px;
+      border-radius:10px;
+      font-size:.86rem;
+      font-weight:800;
+      transition:.2s;
+    }
+
+    .btn-cyan {
+      color:#071222;
+      background:var(--cyan);
+      border:1px solid var(--cyan);
+    }
+
+    .btn-cyan:hover {
+      background:#91faf2;
+      transform:translateY(-2px);
+    }
+
+    .btn-ghost {
+      color:#fff;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.035);
+    }
+
+    .btn-ghost:hover {
+      color:#fff;
+      border-color:rgba(85,230,220,.55);
+      background:rgba(85,230,220,.08);
+    }
+
+    .chips {
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+      margin-top:43px;
+    }
+
+    .chip {
+      padding:7px 10px;
+      border:1px solid var(--line);
+      border-radius:7px;
+      color:#c2ccdf;
+      background:rgba(255,255,255,.025);
+      font:400 .67rem 'DM Mono';
+    }
+
+    .photo-wrap {
+      position:relative;
+      max-width:390px;
+      margin:auto;
+    }
+
+    .photo-wrap:before {
+      content:'';
+      position:absolute;
+      inset:-16px;
+      border:1px solid rgba(85,230,220,.34);
+      border-radius:28px;
+      transform:rotate(5deg);
+    }
+
+    .photo {
+      position:relative;
+      width:100%;
+      aspect-ratio:1/1;
+      object-fit:cover;
+      object-position:center center;
+      border:1px solid var(--line);
+      border-radius:25px;
+      filter:saturate(.96);
+      display:block;
+    }
+
+    .role-card {
+      position:absolute;
+      left:-34px;
+      bottom:18px;
+      padding:12px 15px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      border:1px solid var(--line);
+      border-radius:11px;
+      background:rgba(16,24,49,.94);
+      box-shadow:0 18px 40px rgba(0,0,0,.25);
+    }
+
+    .role-card strong {
+      display:block;
+      font-size:.73rem;
+    }
+
+    .role-card small {
+      display:block;
+      color:var(--muted);
+      font-size:.65rem;
+    }
+
+    section { padding:108px 0; }
+
+    .section-dark { background:#0d1429; }
+
+    .heading {
+      max-width:690px;
+      margin-bottom:52px;
+    }
+
+    .heading h2,.about-title {
+      margin:13px 0 0;
+      font-size:clamp(2.1rem,4vw,3.28rem);
+      font-weight:800;
+      letter-spacing:-.07em;
+    }
+
+    .heading p {
+      margin-top:17px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .about-copy {
+      color:var(--muted);
+      line-height:1.85;
+    }
+
+    .about-copy strong { color:#fff; }
+
+    .fact-grid {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:13px;
+    }
+
+    .fact {
+      min-height:142px;
+      padding:21px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+    }
+
+    .fact i,.skill-icon { color:var(--cyan); }
+
+    .fact h3 {
+      margin:18px 0 4px;
+      font-size:.96rem;
+      font-weight:800;
+    }
+
+    .fact p {
+      margin:0;
+      color:var(--muted);
+      font-size:.77rem;
+    }
+
+    .skill {
+      height:100%;
+      padding:27px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:var(--panel);
+      transition:.25s;
+    }
+
+    .skill:hover,.repo-card:hover {
+      transform:translateY(-7px);
+      border-color:rgba(85,230,220,.5);
+      box-shadow:0 20px 45px rgba(0,0,0,.18);
+    }
+
+    .skill-icon {
+      display:grid;
+      place-items:center;
+      width:43px;
+      height:43px;
+      border-radius:11px;
+      background:rgba(85,230,220,.1);
+      font-size:1.15rem;
+    }
+
+    .skill h3 {
+      margin:22px 0 8px;
+      font-size:1rem;
+      font-weight:800;
+    }
+
+    .skill p {
+      margin:0;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.7;
+    }
+
+    .github-link {
+      color:var(--cyan);
+      font:500 .73rem 'DM Mono';
+      text-decoration:none;
+    }
+
+    .repo-card {
+      height:100%;
+      padding:28px;
+      border:1px solid var(--line);
+      border-radius:17px;
+      background:linear-gradient(135deg,#141e38,#10172d);
+      transition:.25s;
+    }
+
+    .repo-top {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .repo-icon {
+      font-size:1.4rem;
+      color:#b6bfff;
+    }
+
+    .repo-card h3 {
+      margin:29px 0 11px;
+      font-size:1.15rem;
+      font-weight:800;
+      letter-spacing:-.04em;
+      word-break:break-word;
+    }
+
+    .repo-card p {
+      min-height:68px;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.68;
+    }
+
+    .tags {
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+    }
+
+    .tags span {
+      padding:5px 8px;
+      border-radius:5px;
+      background:rgba(255,255,255,.07);
+      color:#c3cde0;
+      font:400 .63rem 'DM Mono';
+    }
+
+    .repo-footer {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:24px;
+      padding-top:15px;
+      border-top:1px solid var(--line);
+      color:#9ca9c3;
+      font:400 .68rem 'DM Mono';
+    }
+
+    .repo-footer a {
+      color:var(--cyan);
+      text-decoration:none;
+      font-weight:500;
+    }
+
+    .loading {
+      padding:40px;
+      text-align:center;
+      color:var(--muted);
+      border:1px dashed var(--line);
+      border-radius:16px;
+    }
+
+    .contact {
+      padding:clamp(29px,6vw,65px);
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:radial-gradient(circle at 100% 0,rgba(133,144,255,.2),transparent 30%),var(--panel);
+    }
+
+    .contact h2 {
+      margin:13px 0;
+      font-size:clamp(2.1rem,4vw,3.2rem);
+      font-weight:800;
+      letter-spacing:-.07em;
+    }
+
+    .contact p {
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .note {
+      display:flex;
+      gap:9px;
+      color:#c5cfe2;
+      font-size:.82rem;
+    }
+
+    .note i { color:var(--cyan); }
+
+    .form-control {
+      padding:13px 15px;
+      border:1px solid var(--line);
+      border-radius:9px;
+      background:rgba(6,10,22,.42);
+      color:#fff;
+      font-size:.88rem;
+    }
+
+    .form-control::placeholder { color:#7f8ba4; }
+
+    .form-control:focus {
+      color:#fff;
+      background:rgba(6,10,22,.65);
+      border-color:var(--cyan);
+      box-shadow:0 0 0 .2rem rgba(85,230,220,.12);
+    }
+
+    textarea.form-control { min-height:126px; }
+
+    footer {
+      padding:26px 0;
+      border-top:1px solid var(--line);
+      color:#909bb2;
+      font:400 .7rem 'DM Mono';
+    }
+
+    footer a {
+      color:var(--cyan);
+      text-decoration:none;
+    }
+
+    @media(max-width:991px) {
+      .navbar-collapse {
+        margin-top:14px;
+        padding:14px;
+        border:1px solid var(--line);
+        border-radius:10px;
+        background:var(--panel);
+      }
+
+      .hero {
+        min-height:auto;
+        padding-top:135px;
+      }
+
+      .photo-wrap {
+        max-width:340px;
+        margin-top:45px;
+      }
+
+      .role-card { left:-10px; }
+    }
+
+    @media(max-width:575px) {
+      section { padding:75px 0; }
+      .hero { padding-bottom:70px; }
+      .fact {
+        padding:17px;
+        min-height:125px;
+      }
+      .role-card {
+        left:12px;
+        bottom:12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="nav">
+    <div class="container">
+      <a class="navbar-brand" href="#home">
+        <span class="mark">RJ</span>Roshan Jha
+      </a>
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">GitHub Projects</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-cyan btn-sm" href="#contact">
+              Let's talk <i class="bi bi-arrow-up-right"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-7">
+            <div class="eyebrow">
+              <span class="dot"></span> Open to opportunities
+            </div>
+
+            <h1>
+              Python Full Stack Developer.<br>
+              <span class="accent">Moving toward AI Engineering.</span>
+            </h1>
+
+            <p class="intro">
+              I'm <strong class="text-white">Roshan Jha</strong>,
+              a Python Full Stack Developer building responsive,
+              practical web products and expanding into AI-powered applications.
+              I care about clean interfaces, dependable APIs,
+              and software that solves real problems.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-cyan" href="#contact">
+                Start a conversation <i class="bi bi-arrow-right"></i>
+              </a>
+
+              <a class="btn btn-ghost" href="#projects">
+                View live GitHub work
+              </a>
+            </div>
+
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">SQL</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">AI / ML Learning</span>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="photo-wrap">
+              <img class="photo" src="images/profile.png?v=2" alt="Roshan Jha">
+
+              <div class="role-card">
+                <span class="dot"></span>
+                <div>
+                  <strong>Python Full Stack</strong>
+                  <small>Moving toward AI Engineering</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-6">
+            <div class="kicker">01 / About me</div>
+
+            <h2 class="about-title">
+              Building today. Learning for tomorrow.
+            </h2>
+
+            <p class="about-copy">
+              I am a Computer Science Engineering student and
+              <strong>Python Full Stack Developer</strong> who enjoys
+              taking ideas from a thoughtful UI to a reliable backend.
+              My next focus is AI engineering—combining software development
+              with data and intelligent systems.
+            </p>
+
+            <p class="about-copy mb-0">
+              I bring curiosity, a builder's mindset, and a commitment
+              to improving with every project.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="fact-grid">
+
+              <div class="fact">
+                <i class="bi bi-code-slash"></i>
+                <h3>Full Stack Builder</h3>
+                <p>Interfaces, APIs, and data workflows working together.</p>
+              </div>
+
+              <div class="fact">
+                <i class="bi bi-cpu"></i>
+                <h3>AI Direction</h3>
+                <p>Growing toward AI-powered products and intelligent systems.</p>
+              </div>
+
+              <div class="fact">
+                <i class="bi bi-database-check"></i>
+                <h3>Data Aware</h3>
+                <p>Thoughtful data flow, validation, and database foundations.</p>
+              </div>
+
+              <div class="fact">
+                <i class="bi bi-lightning-charge"></i>
+                <h3>Always Learning</h3>
+                <p>Curious, adaptable, and ready for meaningful challenges.</p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section-dark" id="skills">
+      <div class="container">
+
+        <div class="heading">
+          <div class="kicker">02 / Toolkit</div>
+          <h2>Modern tools for useful digital products.</h2>
+          <p>
+            A balanced foundation across application development,
+            APIs, data, and the next generation of AI-enabled experiences.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-3">
+            <article class="skill">
+              <div class="skill-icon"><i class="bi bi-braces-asterisk"></i></div>
+              <h3>Python Development</h3>
+              <p>Clean application logic, problem-solving, and scalable foundations.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <article class="skill">
+              <div class="skill-icon"><i class="bi bi-server"></i></div>
+              <h3>Backend & APIs</h3>
+              <p>FastAPI, REST APIs, validation, and service integration.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <article class="skill">
+              <div class="skill-icon"><i class="bi bi-layout-text-window-reverse"></i></div>
+              <h3>Frontend Experience</h3>
+              <p>Responsive HTML, CSS, JavaScript, and Bootstrap interfaces.</p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <article class="skill">
+              <div class="skill-icon"><i class="bi bi-robot"></i></div>
+              <h3>AI Engineering Path</h3>
+              <p>Developing the skills to build data-informed, AI-powered solutions.</p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB PROJECTS SECTION -->
+    <section id="projects">
+      <div class="container">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 heading">
+
+          <div>
+            <div class="kicker">03 / Live GitHub portfolio</div>
+            <h2>Projects pulled directly from GitHub.</h2>
+
+            <p>
+              Every public project from
+              <strong class="text-white">@Roshan4284</strong>
+              is loaded here automatically. Add a new public repository
+              on GitHub and it will appear here on the next page refresh.
+            </p>
+          </div>
+
+          <a class="github-link" href="https://github.com/Roshan4284"
+            target="_blank" rel="noopener">
+            VIEW GITHUB PROFILE <i class="bi bi-arrow-up-right"></i>
+          </a>
+
+        </div>
+
+        <div class="row g-4" id="repoGrid">
+          <div class="col-12">
+            <div class="loading">
+              <i class="bi bi-github me-2"></i>
+              Loading live GitHub projects...
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-4 mb-0 text-center" id="repoStatus"
+          style="color:var(--muted);font-size:.8rem"></p>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section-dark" id="contact">
+      <div class="container">
+
+        <div class="contact">
+          <div class="row g-5 align-items-center">
+
+            <div class="col-lg-5">
+              <div class="kicker">04 / Contact</div>
+
+              <h2>Let's build something meaningful.</h2>
+
+              <p>
+                Have an opportunity, project, or idea in mind?
+                Send a message and I'll get back to you soon.
+              </p>
+
+              <div class="note">
+                <i class="bi bi-shield-check"></i>
+                <span>Your details are sent through my FastAPI contact workflow.</span>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+
+              <form id="contactForm">
+
+                <div class="row g-3">
+
+                  <div class="col-md-6">
+                    <label class="visually-hidden" for="name">Your name</label>
+                    <input id="name" name="name" class="form-control"
+                      placeholder="Your name" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="visually-hidden" for="email">Email address</label>
+                    <input id="email" type="email" name="email"
+                      class="form-control" placeholder="Email address" required>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="visually-hidden" for="message">Message</label>
+                    <textarea id="message" name="message"
+                      class="form-control"
+                      placeholder="Tell me about your opportunity or project"
+                      required></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <button class="btn btn-cyan w-100" type="submit">
+                      Send message <i class="bi bi-send"></i>
+                    </button>
+                  </div>
+
+                </div>
+              </form>
+
+              <div id="statusMsg" class="mt-3" role="status" aria-live="polite"></div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 Roshan Jha. Built with intention.</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // =====================================
+    // GITHUB PROJECTS
+    // =====================================
+
+    const githubUser = 'Roshan4284';
+    const grid = document.getElementById('repoGrid');
+    const repoStatus = document.getElementById('repoStatus');
+
+    const esc = value =>
+      String(value ?? '').replace(/[&<>'"]/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[char]));
+
+    const formatDate = date =>
+      new Intl.DateTimeFormat('en', {
+        month: 'short',
+        year: 'numeric'
+      }).format(new Date(date));
+
+    async function loadRepos() {
+      try {
+        const response = await fetch(
+          `https://api.github.com/users/${githubUser}/repos?sort=updated&direction=desc&per_page=100`,
+          {
+            headers: {
+              Accept: 'application/vnd.github+json'
+            }
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error('GitHub API request failed');
+        }
+
+        const repos = await response.json();
+
+        grid.innerHTML = repos.map((repo, index) => {
+          const tech = [
+            repo.language,
+            repo.topics?.[0],
+            repo.topics?.[1]
+          ].filter(Boolean).slice(0, 3);
+
+          return `
+            <div class="col-md-6 col-lg-4">
+              <article class="repo-card">
+
+                <div class="repo-top">
+                  <span class="kicker">
+                    PROJECT / ${String(index + 1).padStart(2, '0')}
+                  </span>
+                  <i class="bi bi-github repo-icon"></i>
+                </div>
+
+                <h3>${esc(repo.name.replaceAll('-', ' '))}</h3>
+
+                <p>
+                  ${esc(
+                    repo.description ||
+                    'A public GitHub project by Roshan Jha. Explore the repository for implementation details and updates.'
+                  )}
+                </p>
+
+                <div class="tags">
+                  ${
+                    tech.length
+                      ? tech.map(item => `<span>${esc(item)}</span>`).join('')
+                      : '<span>GitHub Project</span>'
+                  }
+                </div>
+
+                <div class="repo-footer">
+                  <span>
+                    <i class="bi bi-star"></i>
+                    ${repo.stargazers_count}
+                    &nbsp;·&nbsp;
+                    ${formatDate(repo.updated_at)}
+                  </span>
+
+                  <a href="${esc(repo.html_url)}"
+                    target="_blank" rel="noopener">
+                    VIEW CODE <i class="bi bi-arrow-up-right"></i>
+                  </a>
+                </div>
+
+              </article>
+            </div>
+          `;
+        }).join('');
+
+        repoStatus.textContent =
+          `Showing ${repos.length} live public repositories from @${githubUser}.`;
+
+      } catch (error) {
+        console.error('GitHub error:', error);
+
+        grid.innerHTML = `
+          <div class="col-12">
+            <div class="loading">
+              <i class="bi bi-wifi-off me-2"></i>
+              GitHub projects could not be loaded right now.
+              Please refresh and try again.
+            </div>
+          </div>
+        `;
+
+        repoStatus.textContent = '';
+      }
+    }
+
+    loadRepos();
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('nav');
+
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+
+    // =====================================
+    // CONTACT FORM - FASTAPI BACKEND
+    // =====================================
+
+    const form = document.getElementById('contactForm');
+    const statusMsg = document.getElementById('statusMsg');
+
+    form.addEventListener('submit', async (event) => {
+
+      event.preventDefault();
+
+      const submitButton = form.querySelector('button[type="submit"]');
+
+      statusMsg.textContent = 'Sending your message...';
+      statusMsg.className = 'mt-3 text-info';
+
+      submitButton.disabled = true;
+      submitButton.innerHTML = 'Sending...';
+
+      const formData = new FormData(form);
+
+      const contactData = {
+        name: formData.get('name').trim(),
+        email: formData.get('email').trim(),
+        message: formData.get('message').trim()
+      };
+
+      try {
+
+        // Send contact form data to FastAPI
+        const response = await fetch('/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(contactData)
+        });
+
+        const result = await response.json();
+
+        console.log('Contact API response:', result);
+
+        if (response.ok && result.status === 'success') {
+
+          statusMsg.textContent =
+            result.message || 'Your message has been sent successfully!';
+
+          statusMsg.className = 'mt-3 text-success';
+
+          form.reset();
+
+          // Redirect after successful submission
+          setTimeout(() => {
+            window.location.href = '/ThankYouPage.html';
+          }, 1000);
+
+        } else {
+
+          statusMsg.textContent =
+            result.message ||
+            result.detail ||
+            `Request failed (${response.status}).`;
+
+          statusMsg.className = 'mt-3 text-danger';
+        }
+
+      } catch (error) {
+
+        console.error('Contact form error:', error);
+
+        statusMsg.textContent =
+          'Server not reachable. Please try again shortly.';
+
+        statusMsg.className = 'mt-3 text-danger';
+
+      } finally {
+
+        submitButton.disabled = false;
+
+        submitButton.innerHTML =
+          'Send message <i class="bi bi-send"></i>';
+      }
+
+    });
+  </script>
+
+</body>
+</html>

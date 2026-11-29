@@ -1,0 +1,66 @@
+body {
+    padding-top: 80px;
+    font-family: Arial, sans-serif;
+}
+
+
+.logo {
+    width: 120px;
+}
+
+
+.profile-img {
+    max-width: 300px;
+    border-radius: 50%;
+    border: 5px solid #dc3545;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+
+.hero h1 span {
+    color: #dc3545;
+}
+
+
+
+
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+
+.skill-card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+}
+
+
+.project-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
